@@ -1,0 +1,156 @@
+/* -------------------------------------------------------------------------
+ * callout.css — appel à témoignage de la colonne droite de .zone-actu.
+ * (ex-ads.css : le bloc n'est plus une pub, et l'ancienne nomenclature DFP
+ * le faisait masquer par les bloqueurs de pub.)
+ * Fichier override autonome, jamais d'édition des CSS hérités du thème.
+ * ---------------------------------------------------------------------------
+ */
+
+/* --- Sticky ---------------------------------------------------------------
+ * position:sticky se borne NATURELLEMENT au parent : l'élément ne peut pas
+ * dépasser le bas de son conteneur. Le parent est ici .zone-actu (section
+ * data-columns="2", déjà en display:flex/align-items:stretch @≥1000px), donc
+ * l'aside se colle sous le header au scroll puis se décroche automatiquement
+ * en sortant de la section — sans JS.
+ *
+ * Condition indispensable : le parent flex ne doit pas écraser la hauteur de
+ * l'aside (align-self:flex-start), sinon l'aside fait toute la hauteur de la
+ * section et n'a aucune marge pour "coller".
+ * Sticky uniquement ≥1000px : en dessous, la colonne droite passe sous le
+ * contenu, coller n'aurait pas de sens.
+ * --------------------------------------------------------------------------- */
+
+@media screen and (min-width: 1000px) {
+    .zone-actu .zone-aside {
+        position: sticky;
+        top: calc(var(--headerHeight) + 20px);
+        align-self: flex-start;
+    }
+}
+
+/* --- Bloc appel à témoignage ----------------------------------------------- */
+
+.tip-callout {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    height: auto;
+    overflow: hidden;
+    padding: 14px 16px;
+    border-radius: var(--radius, 6px);
+    background: #ffbbbb38;
+    border-left: 3px solid #6d2929;
+    text-align: left;
+    line-height: 1.35;
+    animation: tip-callout-in 0.4s ease both;
+}
+
+.tip-callout__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    margin: auto;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: #6d2929;
+    color: #fff;
+    animation: tip-callout-pulse 2.6s ease-in-out infinite;
+}
+
+.tip-callout__title {
+    margin: 0;
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--siteText, #282828);
+    text-align: center;
+}
+
+.tip-callout__title span {
+    color: var(--siteLogo);
+}
+
+.tip-callout__text {
+    margin: 0;
+    font-size: 16px;
+    color: #494949;
+    opacity: 0.75;
+    text-align: center;
+}
+
+.tip-callout__note {
+    margin: 8px auto;
+    font-size: 13px;
+    font-style: italic;
+    color: #6d2929;
+}
+
+.tip-callout__cta {
+    padding: 7px 14px;
+    border-radius: 4px;
+    background: #6d2929;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+    margin: auto;
+}
+
+a.tip-callout__cta {
+    color: #dddddd;
+}
+
+.tip-callout__cta:hover {
+    background: #571f1f;
+    transform: translateY(-1px);
+}
+
+@keyframes tip-callout-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Halo discret autour de l'icône — seul mouvement permanent du bloc. */
+@keyframes tip-callout-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(109, 41, 41, 0.45);
+    }
+    50% {
+        box-shadow: 0 0 0 7px rgba(109, 41, 41, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tip-callout,
+    .tip-callout__icon {
+        animation: none;
+    }
+    .tip-callout__cta:hover {
+        transform: none;
+    }
+}
+
+/* --- Dark mode ------------------------------------------------------------- */
+
+[data-user-color-scheme='dark'] .tip-callout {
+    background: #1b1b1b;
+}
+
+[data-user-color-scheme='dark'] .tip-callout__title,
+[data-user-color-scheme='dark'] .tip-callout__text {
+    color: #ececec;
+}
+
+[data-user-color-scheme='dark'] .tip-callout__note {
+    color: #d98b8b;
+}

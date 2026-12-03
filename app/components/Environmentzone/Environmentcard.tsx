@@ -1,0 +1,101 @@
+'use client';
+
+import { type EnvironmentArticle } from './Types';
+import Image from "next/image";
+import TTSButton from "@/app/components/UI/TTSButton";
+import BookmarkButton from "@/app/components/UI/BookmarkButton";
+
+interface EnvironmentCardProps {
+    article: EnvironmentArticle;
+    index: number;
+    /** Largeur d'affichage reelle du slot, pour le srcset next/image. */
+    sizes?: string;
+}
+
+export default function EnvironmentCard({ article, index, sizes = '(max-width: 759px) 200px, 320px' }: EnvironmentCardProps) {
+    const titleId = `title-${article.id}-${index}`;
+    const slug = article.href.split("/").filter(Boolean).pop() ?? String(article.id);
+
+    const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
+        e.currentTarget.classList.add('img--error');
+    };
+
+    return (
+        <article
+            className="item"
+            data-model={article.model}
+            data-type={article.type}
+            data-section={article.section}
+            data-index={article.index}
+            data-item-id={article.id}
+        >
+            <a href={article.href}>
+                {article.image && (
+                    <div className="item-image">
+                        <picture>
+                            <Image
+                                src={article.image.src}
+                                width={article.image.width}
+                                height={article.image.height}
+                                sizes={sizes}
+                                placeholder="blur"
+                                blurDataURL={article.image.blurDataURL}
+                                fetchPriority={article.image.fetchPriority as 'high' | 'auto' | 'low'}
+                                loading={article.image.fetchPriority === 'high' ? 'eager' : 'lazy'}
+                                onError={handleImageError}
+                                alt=""
+                            />
+                        </picture>
+                    </div>
+                )}
+
+                <div className="item-text">
+                    <div className="heading">
+                        {/*{article.tagOrCategory && (
+                            <span className="strapline">{article.tagOrCategory} -</span>
+                        )}*/}
+                        <h3 id={titleId} className="title">
+                            {article.title}
+                        </h3>
+                    </div>
+
+                    <div className="infos">
+                        <div className="wrapper">
+                            {/*{article.source && (
+                                <span className="source">
+                                    <Globe
+                                        size={14}
+                                        strokeWidth={2}
+                                        aria-hidden="true"
+                                        style={{ marginRight: '6px', display: 'inline-block', verticalAlign: 'middle' }}
+                                    />
+                                    <span style={{ verticalAlign: 'middle' }}>{article.source}</span>
+                                </span>
+                            )}*/}
+                        </div>
+                        <div className="placeholders">
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <div className="item-buttons">
+                {/*<TTSButton
+                    titleId={titleId}
+                    showLabel={false}
+                    showStopButton={false}
+                />*/}
+                <BookmarkButton
+                    articleId={article.id}
+                    slug={slug}
+                    title={article.title}
+                    link={article.href}
+                    imageUrl={article.image?.src}
+                    category={article.tagOrCategory}
+                />
+            </div>
+        </article>
+    );
+}

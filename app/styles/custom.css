@@ -1,0 +1,685 @@
+.zone-archives .wrap {
+    gap: 0px;
+}
+
+.zone-archives .wrap article.item {
+    margin-top: 0 !important;
+}
+
+.zone-stories .wrap article.item {
+    margin-top: 0 !important;
+}
+
+/*.zone-long-format .wrap {*/
+/*    gap: 16px;*/
+/*}*/
+
+.zone-long-format .wrap article.item {
+    margin-top: 0 !important;
+}
+
+.item-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;  /* ou la proportion que tu veux */
+    overflow: hidden;
+    display: block;
+    position: relative;
+}
+
+.item-image.podcast{
+    aspect-ratio: 1 / 1 !important;
+}
+
+.item-buttons {
+    opacity: 0.2;
+    transition: opacity 0.2s ease;
+}
+
+.item-buttons:hover,
+.item-buttons:focus-within {
+    opacity: 1;
+}
+
+/* SiteBannerV2 — variante vignette carrée + titre (banner-hot-articles)
+   Scopée via .banner-hot-articles--thumbs pour ne pas impacter le
+   SiteBanner original (item-tag, dot/ligne de temps) utilisé sur les
+   pages existantes (home, category, article, author, search, tv, podcasts). */
+.site-banner .banner-hot-articles.banner-hot-articles--thumbs .item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 14px;
+}
+
+.site-banner .banner-hot-articles.banner-hot-articles--thumbs .item:after {
+    content: none;
+}
+
+.site-banner .banner-hot-articles.banner-hot-articles--thumbs .item::before {
+    background-color: var(--sitePrimary);
+    content: "";
+    border-radius: 50%;
+    width: 7px;
+    height: 7px;
+    position: absolute;
+    top: 7px;
+    left: 0;
+}
+
+.site-banner .banner-hot-articles.banner-hot-articles--thumbs .item .item-title::after{
+    background: linear-gradient(to bottom,var(--sitePrimary),#171d25);
+    content: "";
+    width: 1px;
+    position: absolute;
+    top: 10px;
+    bottom: 0;
+    left: 3px;
+}
+
+.site-banner .banner-hot-articles.banner-hot-articles--thumbs .item .item-thumb {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.site-banner .banner-hot-articles.banner-hot-articles--thumbs .item .item-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+p.wp-block-paragraph, .wp-block-heading{
+    margin-top: 1rem;
+}
+
+p.wp-block-paragraph a{
+    color: var(--siteLogo);
+}
+
+h2.wp-block-heading{
+    font-size: 30px;
+    line-height: initial;
+    font-weight: initial;
+}
+
+h3.wp-block-heading{
+    font-size: 24px;
+    line-height: initial;
+    font-weight: initial;
+}
+
+ul.wp-block-list{
+    list-style: circle inside;
+}
+
+li.wp-block-list{
+    position: relative;
+    margin-bottom: .5rem;
+}
+
+.wp-block-embed__wrapper{
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* Ratio 16:9 (calculé avec la formule : 9 / 16 * 100) */
+    height: 0;
+    overflow: hidden;
+    max-width: 800px; /* Optionnel : force une largeur maximale */
+    margin: 20px auto; /* Optionnel : centre la vidéo */
+}
+/* Forcer la taille de l'iframe dans le conteneur */
+.wp-block-embed__wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* ─── Bloc Gutenberg "Gallery" (articles classiques uniquement) ──────────
+   WordPress envoie le HTML du bloc gallery (figure.wp-block-gallery imbriquant
+   des figure.wp-block-image) mais pas son CSS : sans ces regles, les images
+   s'empilent une par ligne en pleine largeur. Repris depuis le CSS core de
+   Gutenberg (wp-block-library), pas invente.
+
+   Portee : uniquement les classes brutes wp-block-gallery/wp-block-image,
+   rendues via le HTML WordPress brut du template CLASSIQUE (ArticleContent).
+   Le storytelling a son propre composant de galerie, `.am-gallery`
+   (voir article-storytelling.css) — namespace distinct, aucun risque de
+   collision, ne pas fusionner les deux. */
+.wp-block-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* columns-default : WordPress ne fixe pas de nombre de colonnes fixe, chaque
+   image se partage l'espace disponible (flex-grow), avec un plancher pour
+   eviter des vignettes trop etroites sur une ligne chargee. */
+.wp-block-gallery .wp-block-image {
+    margin: 0;
+}
+
+.wp-block-gallery .wp-block-image a,
+.wp-block-gallery .wp-block-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0 !important;
+}
+
+/* is-cropped : chaque image remplit un carre au lieu de garder son ratio
+   d'origine — comportement par defaut du bloc gallery. */
+.wp-block-gallery.is-cropped .wp-block-image {
+    /*aspect-ratio: 1 / 1;*/
+    overflow: hidden;
+}
+
+.wp-block-gallery.is-cropped .wp-block-image img {
+    object-fit: cover;
+}
+
+.wp-block-gallery.is-clickable .wp-block-image img {
+    cursor: zoom-in;
+}
+
+.wp-block-gallery .wp-block-image figcaption {
+    margin-top: 4px;
+    font-size: 13px;
+    color: #666;
+    text-align: center;
+}
+
+/* Nombre de colonnes explicite (choisi dans l'editeur) : remplace le partage
+   proportionnel par une largeur fixe. Valeurs alignees sur le CSS core WP. */
+.wp-block-gallery.columns-2 .wp-block-image { flex: 0 0 calc(50% - 16px); min-width: 0; }
+.wp-block-gallery.columns-3 .wp-block-image { flex: 0 0 calc(33.33333% - 16px); min-width: 0; }
+.wp-block-gallery.columns-4 .wp-block-image { flex: 0 0 calc(25% - 16px); min-width: 0; }
+.wp-block-gallery.columns-5 .wp-block-image { flex: 0 0 calc(20% - 16px); min-width: 0; }
+.wp-block-gallery.columns-6 .wp-block-image { flex: 0 0 calc(16.66667% - 16px); min-width: 0; }
+.wp-block-gallery.columns-7 .wp-block-image { flex: 0 0 calc(14.28571% - 16px); min-width: 0; }
+.wp-block-gallery.columns-8 .wp-block-image { flex: 0 0 calc(12.5% - 16px); min-width: 0; }
+
+/* Sous 600px, WordPress replie tout a 2 colonnes max, quel que soit le
+   nombre choisi dans l'editeur (columns-default n'est pas concerne : le
+   flex-grow de base retombe déjà naturellement en 1-2 par ligne). */
+@media (max-width: 599px) {
+    .wp-block-gallery {
+        gap: 8px;
+    }
+
+    .wp-block-gallery.columns-3 .wp-block-image,
+    .wp-block-gallery.columns-4 .wp-block-image,
+    .wp-block-gallery.columns-5 .wp-block-image,
+    .wp-block-gallery.columns-6 .wp-block-image,
+    .wp-block-gallery.columns-7 .wp-block-image,
+    .wp-block-gallery.columns-8 .wp-block-image {
+        flex: 0 0 calc(50% - 8px);
+    }
+}
+
+/* ─── Bloc Gutenberg "File" (PDF, articles classiques) ───────────────────
+   WordPress emet un <object class="wp-block-file__embed"> pour l'apercu natif
+   du fichier (lecteur PDF du navigateur), initialement "hidden" en attendant
+   son script d'interactivite core/file — jamais charge sur ce front headless.
+   ArticleContent.tsx leve ce "hidden" ; ce bloc ne fait que le styliser,
+   wp-block-library n'etant pas charge ici non plus. Couleurs neutres a
+   ajuster si besoin pour coller a la charte. */
+.wp-block-file {
+    margin: 24px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.wp-block-file__embed {
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.wp-block-file > a:first-of-type {
+    font-size: 14px;
+    color: #666;
+    text-decoration: underline;
+}
+
+.wp-block-file__button {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background: #222;
+    color: #fff !important;
+    text-decoration: none !important;
+    font-size: 14px;
+}
+
+.wp-block-file__button:hover {
+    opacity: 0.85;
+}
+
+.pswp__custom-caption {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    text-align: center;
+    z-index: 100001; /* Doit être supérieur au z-index de pswp */
+}
+
+.wp-element-caption::before{
+    position: relative;
+    display: inline-flex;
+    width: 50px;
+    height: 1px;
+    margin-right: 12px;
+    padding-top: .75em;
+    content: '';
+    vertical-align: top;
+    border-bottom: 1px solid var(--sitePrimary);
+}
+
+.hero-socials .item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.footer-icon {
+    width: 20px;  /* Ajustez selon la taille voulue */
+    height: 20px;
+    fill: currentColor; /* Permet à l'icône de prendre la couleur du texte du lien */
+}
+
+#site-header .header-welcome,
+#site-header .header-renew {
+    color: #6D2929;
+    font-size: 16px;      /* annule un éventuel font-size: 0 hérité */
+    text-indent: 0;       /* annule un éventuel text-indent négatif */
+    overflow: visible;
+    width: auto;
+    height: auto;
+    display: flex;
+    align-items: center;
+}
+
+.header-welcome p{
+    max-width: 150px;
+    font-size: small;
+    margin-left: 6px;
+}
+
+/* NewsZoneV2 — zone-1 en 2 colonnes (2/3 + 1/3) au lieu de 3.
+   Scopée via .zone-actu-v2 (et non .zone-actu) pour ne jamais toucher au
+   NewsZone original — voir la grille 3 colonnes dans home-critical.css. */
+@media screen and (max-width: 759px) {
+    .zone-actu-v2 .zone-1 .area:not(:first-child) {
+        margin-top: 20px;
+    }
+}
+
+@media screen and (min-width: 760px) {
+    .zone-actu-v2 .zone-1 {
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    /* Colonne 1 : fusion des ex-colonnes 1 + 2, occupe les 2/3 — reprend
+       le style "hero" de l'ancienne area:first-child (image agrandie,
+       titre en plus gros). */
+    .zone-actu-v2 .zone-1 .area:first-child {
+        display: flex;
+        flex-direction: column;
+        flex: 2 1 0;
+    }
+    .zone-actu-v2 .zone-1 .area:first-child .item {
+        flex-grow: 1;
+    }
+    .zone-actu-v2 .zone-1 .area:first-child .item .item-image {
+        flex-grow: 2;
+    }
+    .zone-actu-v2 .zone-1 .area:first-child .item .item-text .heading {
+        font-size: 150%;
+    }
+
+    /* Colonne 2 : ex-3e colonne, conservée à l'identique — occupe le 1/3
+       restant. Reprend le style desktop de l'ancienne area:nth-child(3). */
+    .zone-actu-v2 .zone-1 .area:nth-child(2) {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 0;
+    }
+    .zone-actu-v2 .zone-1 .area:nth-child(2) .item:first-child {
+        flex-grow: 1;
+    }
+    .zone-actu-v2 .zone-1 .area:nth-child(2) .item:first-child a {
+        flex-direction: column;
+        height: 100%;
+    }
+    .zone-actu-v2 .zone-1 .area:nth-child(2) .item:first-child .item-image {
+        min-height: auto;
+        min-width: auto;
+        width: 100%;
+        flex-grow: 2;
+    }
+    .zone-actu-v2 .zone-1 .area:nth-child(2) .item:first-child .item-text {
+        box-shadow: 0 0 40px -20px #000;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        justify-content: space-between;
+    }
+    .zone-actu-v2 .zone-1 .area:nth-child(2) .item:nth-child(2) .item-image {
+        display: none;
+    }
+}
+
+.podcast-filter-select{
+    padding: 10px;
+    border: none;
+}
+
+.podcast-filters{
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+/* ─── Cartes « Our Impact » : vignette a gauche, titre a droite ───────────
+   La regle de base `[data-model=article] .item-text` empile en colonne ; on
+   la surcharge ici pour ces seules cartes. Specificite suffisante grace au
+   `.impact` supplementaire (0,3,0 contre 0,2,0).
+
+   La barre verticale decorative de `.item-text.impact::before` (base.css) est
+   conservee : elle est en position absolute a left:0, elle ne participe pas au
+   flux et n'est donc pas affectee par le passage en ligne. */
+[data-model="article-horizontal"] .item-text.impact,
+[data-model="article"] .item-text.impact {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    /* Le padding-left de 12px herite laisse la place a la barre ::before. */
+}
+
+.impact-thumb {
+    flex: 0 0 96px;
+    width: 96px;
+    height: 96px;
+    overflow: hidden;
+    border-radius: 4px;
+    /* position: relative — meme si on n'utilise pas `fill` ici, ca garde le
+       conteneur pret et evite le piege documente dans
+       claude/piege-next-image-fill.md si quelqu'un y passe un jour. */
+    position: relative;
+}
+
+.impact-thumb img {
+    width: 100%;
+    height: 100%;
+    /* Recadrage carre : les vignettes WordPress ne sont pas au format 1:1. */
+    object-fit: cover;
+    display: block;
+}
+
+/* Le titre occupe tout l'espace restant a droite de la vignette. */
+[data-model="article-horizontal"] .item-text.impact .heading,
+[data-model="article"] .item-text.impact .heading {
+    flex: 1 1 auto;
+    /* min-width: 0 : sans lui, un item flex refuse de descendre sous la
+       largeur de son contenu (min-width: auto par defaut) et pousse la carte
+       hors du cadre. */
+    min-width: 0;
+    /* min-width ne suffit pas pour un MOT insecable trop long (URL collee,
+       nom compose) : il faut autoriser la coupure a l'interieur du mot.
+       Verifie sur un titre de 60 caracteres sans espace a 390px. */
+    overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 480px) {
+    .impact-thumb {
+        flex-basis: 72px;
+        width: 72px;
+        height: 72px;
+    }
+}
+
+/* -----------------------------------------------------------------------
+ * /category/our-impact — bandeau de filtres (31/08/2026)
+ *
+ * data-model="button"/"button primary" (base.css [data-model^=button]) donne
+ * deja l'etat inactif/actif ; les regles ci-dessous ne portent que sur la
+ * mise en page du bandeau lui-meme (voir OurImpactFilterRiver.tsx).
+ * ----------------------------------------------------------------------- */
+.our-impact-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.our-impact-filters [data-model^="button"] {
+    font-size: 13px;
+    padding: 8px 16px;
+}
+
+/*
+ * Add this block to app/styles/custom.css, next to the existing
+ * .wp-block-gallery rules (see composant-gallery-classique.md).
+ *
+ * Base rules (.tfe-carousel, .tfe-carousel-slide) apply immediately from
+ * the block's static HTML — even with JS disabled, slides stack as a plain
+ * scrollable strip. The --enhanced / -track / -arrow / -dots rules only
+ * take effect once tfeCarousel.ts has run (progressive enhancement).
+ */
+
+.tfe-carousel {
+    position: relative;
+    margin: 0;
+}
+
+.tfe-carousel-slide {
+    margin: 0;
+}
+
+.tfe-carousel-slide img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.tfe-carousel-slide figcaption {
+    margin-top: 4px;
+    font-size: 13px;
+    color: #666;
+    text-align: center;
+}
+
+/* Before JS runs: simple swipeable strip, no arrows/dots yet. */
+.tfe-carousel:not(.tfe-carousel--enhanced) {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
+.tfe-carousel:not(.tfe-carousel--enhanced) .tfe-carousel-slide {
+    flex: 0 0 90%;
+    scroll-snap-align: start;
+}
+
+/* After JS runs: real sliding carousel. */
+.tfe-carousel--enhanced {
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.tfe-carousel-track {
+    display: flex;
+    transition-property: transform;
+    transition-timing-function: ease-in-out;
+    /* transition-duration is set inline by tfeCarousel.ts (TRANSITION_MS) */
+}
+
+.tfe-carousel--enhanced .tfe-carousel-slide {
+    flex: 0 0 100%;
+}
+
+/*.tfe-carousel-slide figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 8px 12px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+    color: #fff;
+    margin-top: 0;
+}*/
+
+.tfe-carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.4);
+    color: #fff;
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.tfe-carousel-arrow:hover {
+    background: rgba(0, 0, 0, 0.6);
+}
+.tfe-carousel-arrow--prev {
+    left: 12px;
+}
+.tfe-carousel-arrow--next {
+    right: 12px;
+}
+
+.tfe-carousel-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+.tfe-carousel-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+}
+.tfe-carousel-dot.is-active {
+    background: #fff;
+}
+
+@media (max-width: 600px) {
+    .tfe-carousel-arrow {
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
+    }
+}
+
+/* ==========================================================================
+ * Audit UX/UI 02/11/2026 — corrections accessibilité
+ * ========================================================================== */
+
+/* #01 Focus clavier visible (WCAG 2.4.7 / 2.4.11). Remplace l'outline interne
+ * de 1px (base.css :focus-visible, offset -1px) et l'outline:none du header. */
+:root {
+    --focus-ring: #6d2929;
+}
+:root[data-user-color-scheme="dark"] {
+    --focus-ring: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+    :root[data-user-color-scheme="auto"] {
+        --focus-ring: #ffffff;
+    }
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[role="tab"]:focus-visible,
+[role="button"]:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+    outline: 2px solid var(--focus-ring) !important;
+    outline-offset: 2px !important;
+}
+
+/* #06 Cibles tactiles (WCAG 2.5.8 : 24px minimum) */
+.tfe-carousel-dot {
+    position: relative;
+}
+.tfe-carousel-dot::after {
+    content: "";
+    position: absolute;
+    inset: -8px; /* 8px visibles -> zone cliquable 24x24 */
+}
+.site-footer .footer-hero .hero-socials a,
+.hero-socials .item {
+    min-height: 44px;
+    min-width: 44px;
+}
+.our-impact-filters [data-model^="button"],
+.our-impact-filters [role="tab"] {
+    min-height: 44px;
+}
+
+/* #07 Les filtres héritent de la police du site (étaient en Arial) */
+.our-impact-filters button {
+    font-family: inherit;
+}
+
+/* Audit UX/UI 02/11/2026 #S6 — lien auteur : cible tactile >= 24px (WCAG 2.5.8) */
+.author-link {
+    display: inline-block;
+    min-height: 24px;
+    line-height: 24px;
+}
+
+/* Audit UX/UI 02/11/2026 #7 — le bouton membership du header n'est plus le
+ * point focal de l'écran mobile : contour au lieu d'aplat. Même taille. */
+@media (max-width: 759px) {
+    .site-header .header-hebdo .header-abo[data-model] {
+        background: transparent;
+        color: var(--focus-ring);
+        border: 2px solid currentColor;
+    }
+}
+
+/* Logos : next/image avertit quand la largeur est contrainte par le CSS
+ * (max-width / largeur du conteneur) sans `height: auto`. Garde aussi le ratio. */
+.site-header .header-logo img,
+.site-footer .hero-logo img {
+    height: auto;
+}
