@@ -3137,7 +3137,8 @@ body.isMobile #site-header~[id*=ftdiv]+[id*=ftdiv] {
 }
 @media screen and (max-width:759px) {
     body:not([class*=mmm_cover]) #site-main {
-        transform:none!important
+        transform:none!important;
+        padding-top:calc(var(--mainPadding)*.1)!important
     }
     body:not([class*=mmm_cover]) #site-header~[id*=ftdiv] {
         height:46.875vw!important;
